@@ -215,7 +215,7 @@ describeReal('league 2 (real data)', () => {
         .map((name) => ({ name, text: readFileSync(join(L2, name), 'utf8') }))
     : [];
 
-  it('scores theme outcomes correctly for rounds 1 through 10', () => {
+  it('scores theme outcomes correctly for rounds 1 through 11', () => {
     const s = computeStats(parseLeague(files), {
       scoring: 'competitive',
       flooring: 'none',
@@ -229,22 +229,22 @@ describeReal('league 2 (real data)', () => {
     const bob = s.players.find((p) => p.name === 'Bob')!;
     expect(s.themeOutcomes.find((o) => o.playerName === 'Bob')?.outcome).toBe('won');
     expect(bob.themeBonus).toBe(3);
-    expect(bob.pointsCounted).toBe(-4);
+    expect(bob.pointsCounted).toBe(-13);
 
     const nina = s.players.find((p) => p.name === 't33nwitch')!;
     expect(s.themeOutcomes.find((o) => o.playerName === 't33nwitch')?.outcome).toBe('lost');
     expect(nina.themeBonus).toBe(-3);
-    expect(nina.pointsCounted).toBe(13);
+    expect(nina.pointsCounted).toBe(21);
 
     const cynthia = s.players.find((p) => p.name === 'Cynthia Dallas')!;
     expect(s.themeOutcomes.find((o) => o.playerName === 'Cynthia Dallas')?.outcome).toBe('won');
     expect(cynthia.themeBonus).toBe(3);
-    expect(cynthia.pointsCounted).toBe(-13);
+    expect(cynthia.pointsCounted).toBe(-8);
 
     const tim = s.players.find((p) => p.name === 'Tim Engel')!;
     expect(s.themeOutcomes.find((o) => o.playerName === 'Tim Engel')?.outcome).toBe('won');
     expect(tim.themeBonus).toBe(3);
-    expect(tim.pointsCounted).toBe(37);
+    expect(tim.pointsCounted).toBe(46);
 
     const hans = s.players.find((p) => p.name === 'Go_BirdzDH')!;
     expect(s.themeOutcomes.find((o) => o.playerName === 'Go_BirdzDH')?.outcome).toBe('lost');
@@ -254,26 +254,31 @@ describeReal('league 2 (real data)', () => {
     const megan = s.players.find((p) => p.name === 'Megan Pallace')!;
     expect(s.themeOutcomes.find((o) => o.playerName === 'Megan Pallace')?.outcome).toBe('lost');
     expect(megan.themeBonus).toBe(-3);
-    expect(megan.pointsCounted).toBe(6);
+    expect(megan.pointsCounted).toBe(-13);
 
     const laura = s.players.find((p) => p.name === 'Laura M')!;
     expect(s.themeOutcomes.find((o) => o.playerName === 'Laura M')?.outcome).toBe('lost');
     expect(laura.themeBonus).toBe(-3);
-    expect(laura.pointsCounted).toBe(-25);
+    expect(laura.pointsCounted).toBe(-26);
 
     const brittny = s.players.find((p) => p.name === 'Brittny Laudani')!;
     expect(s.themeOutcomes.find((o) => o.playerName === 'Brittny Laudani')?.outcome).toBe('lost');
     expect(brittny.themeBonus).toBe(-3);
-    expect(brittny.pointsCounted).toBe(-7);
+    expect(brittny.pointsCounted).toBe(1);
 
     const greggo = s.players.find((p) => p.name === 'Greggo')!;
     expect(s.themeOutcomes.find((o) => o.playerName === 'Greggo')?.outcome).toBe('lost');
     expect(greggo.themeBonus).toBe(-3);
-    expect(greggo.pointsCounted).toBe(-100);
+    expect(greggo.pointsCounted).toBe(-94);
 
     const caroline = s.players.find((p) => p.name === 'Caroline Cone')!;
     expect(s.themeOutcomes.find((o) => o.playerName === 'Caroline Cone')?.outcome).toBe('lost');
     expect(caroline.themeBonus).toBe(-3);
     expect(caroline.pointsCounted).toBe(12);
+
+    const joel = s.players.find((p) => p.name === 'Joel')!;
+    expect(s.themeOutcomes.find((o) => o.playerName === 'Joel')?.outcome).toBe('lost');
+    expect(joel.themeBonus).toBe(-3);
+    expect(joel.pointsCounted).toBe(-68);
   });
 });
